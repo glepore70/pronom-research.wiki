@@ -87,7 +87,7 @@ The next step is to examine the files using a hex editor, I am using Okteta.
 
 We can see from the examination of the three files that each files begins with the string "AM01" There is also what appears to be a common string "ASD1" later in the file. This information is probably sufficient to uniquely identify these files, but we can run a few more processes against all of the files in the directory (while it's possible to do this in a hex editor, it can be quite time consuming.)
 
-The file lcs.py in this repository is a small Python program which examines binary files for unique strings. Specifically the program identifies the Longest Common Sequence within the files. It will examine the beginning part of the file for strings which all the files have in common. lcs.py takes two arguments on the command line, the first is the extension to examine, and the second is how many bytes of the file to search. Generally file format signature occur at the beginning of the file. Running lcs.py against the first 8 bytes of the.am files produces:
+The file lcs.py in this repository is a small Python program which examines binary files for unique strings. Specifically the program identifies the Longest Common Sequence within the files. It will examine the beginning part of the file for strings which all the files have in common. lcs.py takes two arguments on the command line, the first is the extension to examine, and the second is how many bytes of the file to search. Generally file format signature occur at the beginning of the file. Running lcs.py against the first 8 bytes of the .am files produces:
 
 <PRE>lcs am 8
 
