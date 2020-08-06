@@ -4,6 +4,10 @@ Install [A Python and Command-Line Interface to Archive.org](https://github.com/
 
 `ia search --itemlist 'subject:"web"' | parallel --no-notice -j8 'ia download {} --no-directories --glob="*dwg"' `
 
+* Search Internet Archive by format and return files matching .rm
+
+`ia search 'format:"Real Media" collection:*' --itemlist | parallel -j8 'ia download {} --glob="*.rm"' `
+
 * Convert first 16 bytes of each file with the extension .am to text and display them
 
 `head -c 16 -q *.am | xxd `
