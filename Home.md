@@ -210,13 +210,11 @@ matches  :
 
 We can see that siegfried now recognizes the file! The last step is to run the new signature against a large existing corpus of records to ensure that the signature is unique to the format you are testing.
 
+Now we can check the trid identification for [.am files](https://file-extension.net/seeker/file_extension_am)
 
+![](https://raw.githubusercontent.com/gleporeNARA/pronom-research/master/am.jpg)
 
-
-
-
-
-
+and we see that our signature matches the one in trid.
 
 
 
