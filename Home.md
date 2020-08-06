@@ -37,7 +37,7 @@ The Ace Tracker files are located at /pub/modules/Ace Tracker/. There are a tota
 
 I begin my examination of these files by running the Unix 'file' command on the files.
 
-<PRE>file *`
+<PRE>file *
 
 0 00.am:                 data
 1-800-natalie.am:        data
@@ -51,20 +51,20 @@ bekiffte maschinen.am:   data</PRE>
 
 No help there, the file format signature is not recognized by the file command. Next I run siegfried against the files (siegfried uses the PRONOM format signature database.)
 
-`sf *`
+sf *
 
-<pre>filename : '0 00.am'`
-`filesize : 66418`
-`modified : 2017-12-24T01:31:28-05:00`
-`errors   : `
-`matches  :`
-  `- ns      : 'wikidata'`
-    `id      : 'UNKNOWN'`
-    `format  : `
-    `version : `
-    `mime    : `
-    `basis   : `
-    `warning : 'no match; possibilities based on extension are fmt/917, fmt/918, fmt/919, fmt/920, fmt/921'`
+<pre>filename : '0 00.am'
+filesize : 66418
+modified : 2017-12-24T01:31:28-05:00
+errors   : 
+matches  :
+  - ns      : 'wikidata'
+    id      : 'UNKNOWN'
+    format  : 
+    version : 
+    mime    : 
+    basis   : 
+    warning : 'no match; possibilities based on extension are fmt/917, fmt/918, fmt/919, fmt/920, fmt/921'
 </pre>
 Siegfried does not recognize the files, so the signature is not in the PRONOM database.
 
