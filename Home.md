@@ -216,7 +216,7 @@ Now we can check the trid identification for [.am files](https://file-extension.
 
 and we see that our signature matches the one in trid.
 
-Zipping up the sample files and the PRONOM XML files and submitting the format signature can be done at this point. Congratulations, you have successfully created a simple file format signature! Once the signature is added to the PRONOM database, anyone using DROID or siegfried to identify files will be able to identify .am files. You may also looking submitting the information to the Unix file command maintainers, and possibly to other sites which identify file formats (i.e. [http://fileformats.archiveteam.org/wiki/Main_Page](http://fileformats.archiveteam.org/wiki/Main_Page)
+Zipping up the sample files and the PRONOM XML files and submitting the format signature can be done at this point. Congratulations, you have successfully created a simple file format signature! Once the signature is added to the PRONOM database, anyone using DROID or siegfried to identify files will be able to identify .am files. You may also looking submitting the information to the Unix file command maintainers, and possibly to other sites which identify file formats (i.e. [http://fileformats.archiveteam.org/wiki/Main_Page](http://fileformats.archiveteam.org/wiki/Main_Page))
 
 
 
