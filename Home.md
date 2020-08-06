@@ -1,4 +1,4 @@
-Development of file format signatures follows four basic steps: collection of a corpus of test files, identification of files to examine, examination of those files, and creation of the signature.
+Development of file format signatures follows five basic steps: collection of a corpus of test files, identification of files to examine, examination of those files, creation of the signature, and testing of the signature.
 
 1. Collection of test files
 
@@ -83,7 +83,137 @@ Trid identifies the file! For the time being we will ignore this result and cont
 
 The next step is to examine the files using a hex editor, I am using Okteta.
 
-![](okteta.jpg)
+![](https://github.com/gleporeNARA/pronom-research/blob/master/okteta.jpg)
+
+We can see from the examination of the three files that each files begins with the string "AM01" There is also what appears to be a common string "ASD1" later in the file. This information is probably sufficient to uniquely identify these files, but we can run a few more processes against all of the files in the directory (while it's possible to do this in a hex editor, it can be quite time consuming.)
+
+The file lcs.py in this repository is a small Python program which examines binary files for unique strings. Specifically the program identifies the Longest Common Sequence within the file. It will examine the beginning part of the file for strings which all the files have in common. lcs.py takes two arguments on the command line, the first is the extension to examine, and the second is how many bytes of the file to search. Generally file format signature occur at the beginning of the file. Running lcs.py against the first 8 bytes of the.am files produces:
+
+<PRE>lcs am 8
+
+First 8 binary bytes of 0 00.am are: b'AM01\x00\x00\x00\x7f'
+First 8 hexadecimal bytes of 0 00.am are: 414d30310000007f'
+
+First 8 Binary bytes of 1-800-natalie.am are: b'AM01\x00\x00\x00\x7f'
+First 8 hexadecimal bytes of 1-800-natalie.am are: 414d30310000007f'
+
+Found the common sequence 414d30310000007f at location (0, 17)
+
+ASCII version of common sequence is AM01\x00\x00\x00\x7f
+
+Checking other files in directory.
+
+File 0 00.am contains the string 414d30310000007f' at location (0, 17)
+File 1-800-natalie.am contains the string 414d30310000007f' at location (0, 17)
+File 20000.am contains the string 414d30310000007f' at location (0, 17)
+File 400 beats.am contains the string 414d30310000007f' at location (0, 17)
+File a long time apart 1.am contains the string 414d30310000007f' at location (0, 17)
+File a perfect moment.am contains the string 414d30310000007f' at location (0, 17)
+File ace 2 introduction.am DOES NOT CONTAIN THE STRING.
+File behind a slime gate.am contains the string 414d30310000007f' at location (0, 17)
+File bekiffte maschinen.am contains the string 414d30310000007f' at location (0, 17)
+...
+File synasium.am contains the string 414d30310000007f' at location (0, 17)
+File synthpop.am contains the string 414d30310000007f' at location (0, 17)
+File tears in rain.am contains the string 414d30310000007f' at location (0, 17)
+File the inuit experience.am contains the string 414d30310000007f' at location (0, 17)
+File tightrope.am contains the string 414d30310000007f' at location (0, 17)
+File tiny.am contains the string 414d30310000007f' at location (0, 17)
+File treshold.am contains the string 414d30310000007f' at location (0, 17)
+File warm waves.am DOES NOT CONTAIN THE STRING.
+File waving.am contains the string 414d30310000007f' at location (0, 17)
+47 files with matches.
+10 files without matches.
+</PRE>
+
+We can see that many of the files contain the same first 16 characters, but some do not. Re-running lcs.py with a smaller byte size:
+
+<PRE>
+lcs am 4
+
+First 4 binary bytes of 0 00.am are: b'AM01'
+First 4 hexadecimal bytes of 0 00.am are: 414d3031'
+
+First 4 Binary bytes of 1-800-natalie.am are: b'AM01'
+First 4 hexadecimal bytes of 1-800-natalie.am are: 414d3031'
+
+Found the common sequence 414d3031 at location (0, 9)
+
+ASCII version of common sequence is AM01
+
+Checking other files in directory.
+
+File 0 00.am contains the string 414d3031' at location (0, 9)
+File 1-800-natalie.am contains the string 414d3031' at location (0, 9)
+File 20000.am contains the string 414d3031' at location (0, 9)
+File 400 beats.am contains the string 414d3031' at location (0, 9)
+File a long time apart 1.am contains the string 414d3031' at location (0, 9)
+File a perfect moment.am contains the string 414d3031' at location (0, 9)
+...
+File synasium.am contains the string 414d3031' at location (0, 9)
+File synthpop.am contains the string 414d3031' at location (0, 9)
+File tears in rain.am contains the string 414d3031' at location (0, 9)
+File the inuit experience.am contains the string 414d3031' at location (0, 9)
+File tightrope.am contains the string 414d3031' at location (0, 9)
+File tiny.am contains the string 414d3031' at location (0, 9)
+File treshold.am contains the string 414d3031' at location (0, 9)
+File warm waves.am contains the string 414d3031' at location (0, 9)
+File waving.am contains the string 414d3031' at location (0, 9)
+57 files with matches.
+0 files without matches.
+</PRE>
+
+All 57 of the test files contain the same hexadecimal bytes, which the hex editor showed us to be "AM01". This matches the trid identification (which was created by a Python program performing the same basic analysis.)
+
+4. Creation of format signature
+
+We now have enough information to tentatively create a new format signature. Using the [PRONOM Signature Development Utility](http://www.nationalarchives.gov.uk/pronom/sigdev/index.htm) we can create a signature file for siegfried to use.
+
+![](https://raw.githubusercontent.com/gleporeNARA/pronom-research/master/pronomsig.jpg)
+
+The mimetype was identified by running the Linux mimetype command:
+
+<PRE>mimetype *.am
+0 00.am:                 application/octet-stream
+000ace.am:               application/octet-stream
+1-800-natalie.am:        application/octet-stream
+20000.am:                application/octet-stream
+400 beats.am:            application/octet-stream
+a long time apart 1.am:  application/octet-stream
+</PRE>
+
+Save the resulting XML file locally to your computer.
+
+5. Testing of signature
+
+Follow the [siegfried](https://github.com/richardlehane/siegfried/wiki/Building-a-signature-file-with-ROY) how-to to create a test signature and run it against the test files.
+
+<PRE>
+sudo cp Ace-Tracker-module-v1.0-signature-file.xml /usr/share/siegfried/custom
+sudo roy build -extend Ace-Tracker-module-v1.0-signature-file.xml am.sig
+sf -sig am.sig *.am
+---
+
+filename : '0 00.am'
+filesize : 66418
+modified : 2017-12-24T01:31:28-05:00
+errors   : 
+matches  :
+  - ns      : 'wikidata'
+    id      : 'dev/1'
+    format  : 'Ace Tracker module'
+    version : '1.0'
+    mime    : 'application/octet-stream'
+    basis   : 'extension match am; byte match at 0, 4'
+    warning : 
+</PRE>
+
+We can see that siegfried now recognizes the file! The last step is to run the new signature against a large existing corpus of records to ensure that the signature is unique to the format you are testing.
+
+
+
+
+
 
 
 
