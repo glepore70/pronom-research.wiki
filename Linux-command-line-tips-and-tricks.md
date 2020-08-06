@@ -1,6 +1,8 @@
-ia search --itemlist 'subject:"web"' | parallel --no-notice -j8 'ia download {} --no-directories --glob="*files.xml"'
+Install [A Python and Command-Line Interface to Archive.org](https://github.com/jjjake/internetarchive)
 
-head -c 16 -q *.adf | xxd | cut -d " " -f 2,3 | sort | uniq -c
+ia search --itemlist 'subject:"web"' | parallel --no-notice -j8 'ia download {} --no-directories --glob="*dwg"' ####Search Internet Archive collections for specified subject and download files with the extension specified in glob setting
+
+head -c 16 -q *.am | xxd ####Convert first 16 bytes of each file with the extension .am to text and display them
 
 `sf -multi 256 -coe -log "" * | grep -A5 -B6 UNKNOWN | grep -v "FILE"` #####Runs siegfried against the directory and identifies unknown files (files which siegfried cannot identify)
 
