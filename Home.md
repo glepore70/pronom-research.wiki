@@ -1,3 +1,3 @@
-1. Finding Electronic Collections
-2. Linux Command Line Tips and Tricks
-3. Signature Creation Walkthrough
+1. [Finding Electronic Collections](https://github.com/gleporeNARA/pronom-research/wiki/Finding-electronic-file-collections)
+2. [Linux Command Line Tips and Tricks](https://github.com/gleporeNARA/pronom-research/wiki/Linux-command-line-tips-and-tricks)
+3. [Signature Creation Walkthrough](https://github.com/gleporeNARA/pronom-research/wiki/Signature-Creation-Walkthrough)
