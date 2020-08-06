@@ -169,6 +169,8 @@ All 57 of the test files contain the same hexadecimal bytes, which the hex edito
 
 We now have enough information to tentatively create a new format signature. Using the [PRONOM Signature Development Utility](http://www.nationalarchives.gov.uk/pronom/sigdev/index.htm) we can create a signature file for siegfried to use.
 
+NOTE: A PRONOM signature can be very complex (see [PRONOM Workshop Slides](https://osf.io/y28h3/?pid=2jbpe)) for more information on the creation of signatures. We could make the following signature more complex by adding in the string "ASD1" in addition to the "AM01" string in the signature. This would be done by using the Add Sequence button on the Signature Development Tool, and using the hex 41534431 as the Signature field and changing the Anchor setting to Variable.
+
 ![](https://raw.githubusercontent.com/gleporeNARA/pronom-research/master/images/pronomsig.jpg)
 
 The mimetype was identified by running the Linux mimetype command:
