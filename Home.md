@@ -83,7 +83,7 @@ Trid identifies the file! For the time being we will ignore this result and cont
 
 The next step is to examine the files using a hex editor, I am using Okteta.
 
-![](https://github.com/gleporeNARA/pronom-research/blob/master/okteta.jpg)
+![](https://github.com/gleporeNARA/pronom-research/blob/master/images/okteta.jpg)
 
 We can see from the examination of the three files that each files begins with the string "AM01" There is also what appears to be a common string "ASD1" later in the file. This information is probably sufficient to uniquely identify these files, but we can run a few more processes against all of the files in the directory (while it's possible to do this in a hex editor, it can be quite time consuming.)
 
@@ -169,7 +169,7 @@ All 57 of the test files contain the same hexadecimal bytes, which the hex edito
 
 We now have enough information to tentatively create a new format signature. Using the [PRONOM Signature Development Utility](http://www.nationalarchives.gov.uk/pronom/sigdev/index.htm) we can create a signature file for siegfried to use.
 
-![](https://raw.githubusercontent.com/gleporeNARA/pronom-research/master/pronomsig.jpg)
+![](https://raw.githubusercontent.com/gleporeNARA/pronom-research/master/images/pronomsig.jpg)
 
 The mimetype was identified by running the Linux mimetype command:
 
@@ -212,7 +212,7 @@ We can see that siegfried now recognizes the file! The last step is to run the n
 
 Now we can check the trid identification for [.am files](https://file-extension.net/seeker/file_extension_am)
 
-![](https://raw.githubusercontent.com/gleporeNARA/pronom-research/master/am.jpg)
+![](https://raw.githubusercontent.com/gleporeNARA/pronom-research/master/images/am.jpg)
 
 and we see that our signature matches the one in trid.
 
