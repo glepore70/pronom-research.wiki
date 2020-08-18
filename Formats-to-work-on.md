@@ -1,6 +1,8 @@
 
 Below is the output of running 'file', siegfried, and TrID against a large collection of files. This extract covers files that siegfried cannot identify, but both 'file' and TrID can identify. These would be good formats to examine and develop new PRONOM signatures.
 
+Number of files, extension, file's identification, TrID's identification.
+
 
 <pre>    270 .mdx,HP PCL printer data,100.0% (.PCL/PRN) HP Printer Command Language (ESC+E) (2000/1)
     251 .xpk,Amiga xpkf.library compressed data,100.0% (.XPKF) XPK compressed data (4000/1)
