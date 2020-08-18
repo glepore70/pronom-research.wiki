@@ -8,7 +8,7 @@ Number of files, extension, file's identification, TrID's identification.
 [DONE]    251 .xpk,Amiga xpkf.library compressed data,100.0% (.XPKF) XPK compressed data (4000/1)
     215 .cmp,"TTComp archive, binary, 4K dictionary",100.0% (.) TTComp archive compressed (bin-4K) (2000/1)
     132 .tal,"dBase III DBT, version number 0, next free block index 1",100.0% (.BDF) bCAD Drawing (4005/3)
-    118 .nsfe,"Extended NES Sound File), 1 tracks, NTSC",100.0% (.NSFE) Extended Nintendo Sound Format chiptune (4004/2)
+[DONE]    118 .nsfe,"Extended NES Sound File), 1 tracks, NTSC",100.0% (.NSFE) Extended Nintendo Sound Format chiptune (4004/2)
     107 .xxx,"TTComp archive, binary, 4K dictionary",100.0% (.) TTComp archive compressed (bin-4K) (2000/1)
     101 ,"TTComp archive, binary, 4K dictionary",100.0% (.) TTComp archive compressed (bin-4K) (2000/1)
      95 .nfo,Dyalog APL component file 32-bit non-journaled non-checksummed version 33.0,100.0% (.DCF) Dyalog APL Component File (2000/1)
