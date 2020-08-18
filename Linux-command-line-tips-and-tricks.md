@@ -4,7 +4,7 @@ Here's a great one liner for the Linux command line:
 
 When run in a directory of test files, this command extracts all common text longer than 4 characters, sorts it and lists out which string occurs the most at any location. For example, in a directory with 10 pdb files (Plucker ebooks), it returns:
 <pre>
-     `10      60 DataPlkr
+     10      60 DataPlkr
       2 3622984 rgdedougou
       2 3622973 untains
       2 3622952 Tanzania
@@ -13,7 +13,7 @@ When run in a directory of test files, this command extracts all common text lon
       2 3622885 xs/africa/
       2 3622844 image:Fish_River_Canyon.jpg.htm
       2 3622814 pRecre
-      2 3622807 0Touri`
+      2 3622807 0Touri
 </pre>
 So we can conclude that the letters "DataPlkr" at offset 60 are a unique identifier for this file format!
 
