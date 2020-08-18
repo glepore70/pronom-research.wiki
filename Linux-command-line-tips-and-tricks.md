@@ -1,3 +1,23 @@
+Here's a great one liner for the Linux command line:
+
+`strings  --radix=d -n 4 * | sort | uniq -c| sort -gr | head`
+
+When run in a directory of test files, this command extracts all common text longer than 4 characters, sorts it and lists out which string occurs the most at any location. For example, in a directory with 10 pdb files (Plucker ebooks), it returns:
+
+`     10      60 DataPlkr
+      2 3622984 rgdedougou
+      2 3622973 untains
+      2 3622952 Tanzania
+      2 3622909 naturepark.com
+      2 3622903 ww.c
+      2 3622885 xs/africa/
+      2 3622844 image:Fish_River_Canyon.jpg.htm
+      2 3622814 pRecre
+      2 3622807 0Touri`
+
+So we can conclude that the letters "DataPlkr" at offset 60 are a unique identifier for this file format!
+
+
 Install [A Python and Command-Line Interface to Archive.org](https://github.com/jjjake/internetarchive)
 
 * Search Internet Archive collections for specified subject and download files with the extension specified in glob setting
