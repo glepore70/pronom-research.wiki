@@ -28,4 +28,4 @@ Number of files, extension, file's identification, TrID's identification.
      34 .snd,"MED music file, version 0",100.0% (.MMD0/MED) OctaMED MMD0 module (4000/1)
      29 .pcx,"PCX ver. 3.0 image data bounding box [0, 0] - [639, 479], 8-bit colour, RLE compressed",100.0% (.PCX) PCX bitmap (v3.0) (2000/1)
      29 .guy,"dBase III DBT, version number 0, next free block index 1507351",100.0% (.DBF) Sybase iAnywhere database files (19/3)
-     28 .mwm,MSX Moonblaster for MoonSound music,100.0% (.MWM/MFM/MWK/MWV) MoonBlaster for MoonSound song (5000/1)</pre>
+[DONE]     28 .mwm,MSX Moonblaster for MoonSound music,100.0% (.MWM/MFM/MWK/MWV) MoonBlaster for MoonSound song (5000/1)</pre>
