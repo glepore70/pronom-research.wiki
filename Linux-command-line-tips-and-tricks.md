@@ -4,7 +4,7 @@ Here's a great one liner for the Linux command line:
 
 When run in a directory of test files, this command extracts all common text longer than 4 characters, sorts it and lists out which string occurs the most at any location. For example, in a directory with 10 pdb files (Plucker ebooks), it returns:
 <pre>
-`     10      60 DataPlkr
+     `10      60 DataPlkr
       2 3622984 rgdedougou
       2 3622973 untains
       2 3622952 Tanzania
