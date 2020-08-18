@@ -1,5 +1,5 @@
 
-Below is the output of running 'file', siegfried, and TrID against a large collection of files. This extract is files that siegfried cannot identify, but both 'file' and TrID can identify. These would be good formats to examine and develop new PRONOM signatures.
+Below is the output of running 'file', siegfried, and TrID against a large collection of files. This extract covers files that siegfried cannot identify, but both 'file' and TrID can identify. These would be good formats to examine and develop new PRONOM signatures.
 
 
 <pre>    270 .mdx,HP PCL printer data,100.0% (.PCL/PRN) HP Printer Command Language (ESC+E) (2000/1)
