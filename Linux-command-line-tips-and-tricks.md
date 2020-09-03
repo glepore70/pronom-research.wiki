@@ -17,17 +17,6 @@ When run in a directory of test files, this command extracts all common text lon
 </pre>
 So we can conclude that the letters "DataPlkr" at offset 60 are a unique identifier for this file format!
 
-
-Install [A Python and Command-Line Interface to Archive.org](https://github.com/jjjake/internetarchive)
-
-* Search Internet Archive collections for specified subject and download files with the extension specified in glob setting
-
-`ia search --itemlist 'subject:"web"' | parallel --no-notice -j8 'ia download {} --no-directories --glob="*dwg"' `
-
-* Search Internet Archive by format and return files matching .rm
-
-`ia search 'format:"Real Media" collection:*' --itemlist | parallel -j8 'ia download {} --glob="*.rm"' `
-
 * Convert first 16 bytes of each file with the extension .am to text and display them
 
 `head -c 16 -q *.am | xxd `
@@ -43,3 +32,14 @@ Install [A Python and Command-Line Interface to Archive.org](https://github.com/
 * Find files of specific extension and run siegfried against those files. 
 
 `find . -name *.DWG -exec sf '{}' \; `
+
+
+Install [A Python and Command-Line Interface to Archive.org](https://github.com/jjjake/internetarchive)
+
+* Search Internet Archive collections for specified subject and download files with the extension specified in glob setting
+
+`ia search --itemlist 'subject:"web"' | parallel --no-notice -j8 'ia download {} --no-directories --glob="*dwg"' `
+
+* Search Internet Archive by format and return files matching .rm
+
+`ia search 'format:"Real Media" collection:*' --itemlist | parallel -j8 'ia download {} --glob="*.rm"' `
